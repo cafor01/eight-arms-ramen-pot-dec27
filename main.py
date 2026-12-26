@@ -406,8 +406,9 @@ def bowl(cx, top, w, h, shadow=True, noodles=True):
 
 # ---------------------------------------------------------------- props & arms
 def timer_prop(cx, cy, r):
-    lx, ly, lr = 872, 478, 22
-    arm([(652, 586), (724, 574), (794, 544), (lx, ly)], 25, 17)
+    # hand curls onto the timer's lower-left rim so the timer is clearly held
+    lx, ly, lr = 872, 432, 23
+    arm([(652, 586), (712, 580), (776, 556), (828, 512), (858, 466), (lx, ly)], 25, 17)
     rrect(cx - 12, cy - r - 18, cx + 12, cy - r + 3, 5, (18, 42, 50))
     rrect(cx - 8, cy - r - 15, cx + 8, cy - r - 2, 3, (64, 150, 156))
     circle(cx, cy, r + 5, (16, 34, 42))
@@ -421,7 +422,7 @@ def timer_prop(cx, cy, r):
     line([(cx, cy), (cx + 15, cy + 10)], 5, (40, 60, 68), 10)
     circle(cx, cy, 5, (40, 60, 68))
     circle(cx - 12, cy - 20, 4, (255, 255, 250))
-    hand(lx, ly, lr, False)
+    hand(lx, ly, lr)
 
 
 def noodle_lift():
@@ -589,11 +590,10 @@ def head():
 
 
 def scallions():
-    # falling from the little bowl above into the left ramen bowl
-    for i, t in enumerate((0.10, 0.20, 0.31, 0.42, 0.52, 0.62, 0.72, 0.82, 0.90)):
-        x = 252 + (394 - 252) * t + (5 if i % 2 else -5)
-        y = 458 + (796 - 458) * t * t
-        r = 4.6 + (i % 3) * 0.8
+    # a few slices dropping straight into the rim of the left bowl (cx=405, top=808)
+    for x, y, r in ((356, 786, 5.0), (376, 764, 4.4), (398, 780, 5.2),
+                    (422, 762, 4.6), (448, 784, 5.4), (388, 740, 4.2),
+                    (434, 742, 4.8)):
         circle(x, y, r + 2, (40, 98, 50))
         circle(x, y, r, (106, 184, 88))
         circle(x - 1.5, y - 1.5, r * 0.35, (174, 226, 124))
